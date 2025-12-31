@@ -1,11 +1,17 @@
 import cv2
+import os
 from ultralytics import YOLO
 import easyocr
 import numpy as np
 from PIL import Image
 
 class LicensePlateRecognizer:
-    def __init__(self, model_path='numberplate.pt'):
+    def __init__(self, model_path=None):
+        if model_path is None:
+            # Resolve the default model path relative to this script
+            base_path = os.path.dirname(os.path.abspath(__file__))
+            model_path = os.path.join(base_path, 'numberplate.pt')
+            
         self.model = YOLO(model_path)
         self.reader = easyocr.Reader(['en'], gpu=False) # Set gpu=True if you have a GPU
 
